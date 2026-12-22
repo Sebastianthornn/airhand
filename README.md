@@ -202,3 +202,11 @@ Issues and PRs are welcome. Search existing issues before opening a new one.
 ![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 [MIT](https://opensource.org/licenses/MIT)
 See [LICENSE](LICENSE) for details.
+
+
+## Citation
+If you use this implementation in your publication, please cite our paper.
+## Reproducibility
+Results are sensitive to hardware, dataset versions and random seeds.
+## License
+[![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
