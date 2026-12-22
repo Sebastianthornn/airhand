@@ -210,3 +210,32 @@ If you use this implementation in your publication, please cite our paper.
 Results are sensitive to hardware, dataset versions and random seeds.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+
+## Rate Limiting
+
+Token-bucket algorithm via Bucket4j.
+
+### Default Limits
+| Tier | Rate | Burst | Scope |
+|------|------|-------|-------|
+| Anonymous | 30/min | 5 | IP address |
+| Authenticated | 600/min | 20 | User ID |
+| Admin | 3000/min | 50 | User ID |
+
+### Custom limit on one endpoint
+```java
+@RateLimit(key = "userId", capacity = 10, refill = "10s")
+@PostMapping("/api/v1/items/bulk")
+public BulkResponse bulkCreate(@RequestBody List<ItemCreate> requests) {
+    // ...
+}
+```
+
+### Response when throttled
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 6
+X-RateLimit-Limit: 10
+X-RateLimit-Remaining: 0
+```
